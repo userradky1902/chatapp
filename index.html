@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- OTP Authentication Screen -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Welcome to Chat App</h1>
+                <p>Enter your details to get started</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <button id="generateOtpBtn" class="auth-btn">Generate OTP</button>
+            </div>
+            
+            <!-- OTP Verification Form -->
+            <div id="otpForm" class="auth-form hidden">
+                <div class="otp-info">
+                    <p>OTP sent to your email</p>
+                </div>
+                <div class="input-group">
+                    <label for="otpInput">Enter OTP</label>
+                    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                </div>
+                <button id="verifyOtpBtn" class="auth-btn">Verify OTP</button>
+                <button id="backToLoginBtn" class="auth-btn-secondary">Back to Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Dashboard -->
+    <div id="chatDashboard" class="chat-dashboard hidden">
+        <!-- Chat List Section -->
+        <div class="chat-list-section">
+            <div class="chat-list-header">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <h3 id="userDisplayName">User</h3>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+            
+            <div class="chat-list">
+                <div class="chat-item active" data-chat="bot">
+                    <div class="chat-avatar">🤖</div>
+                    <div class="chat-info">
+                        <div class="chat-name">AI Assistant</div>
+                        <div class="chat-last-message">Hello! How can I help you?</div>
+                    </div>
+                    <div class="chat-time">Now</div>
+                </div>
+                
+                <div class="chat-item" data-chat="friend">
+                    <div class="chat-avatar">👨‍💼</div>
+                    <div class="chat-info">
+                        <div class="chat-name">John Doe</div>
+                        <div class="chat-last-message">Hey there! How's it going?</div>
+                    </div>
+                    <div class="chat-time">2m ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Window Section -->
+        <div class="chat-window-section">
+            <div class="chat-window-header">
+                <div class="chat-contact-info">
+                    <div class="contact-avatar" id="contactAvatar">🤖</div>
+                    <div class="contact-details">
+                        <h3 id="contactName">AI Assistant</h3>
+                        <span class="contact-status">Online</span>
+                    </div>
+                </div>
+                <div class="window-controls">
+                    <button class="control-btn minimize">−</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close">×</button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be dynamically added here -->
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                    <button id="sendButton" class="send-button">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+      emailjs.init("kNOuwt_D-c7hX6dw9"); // 🔑 from EmailJS dashboard
+  })();
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
